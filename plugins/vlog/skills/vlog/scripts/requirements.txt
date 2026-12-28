@@ -1,0 +1,8 @@
+numpy
+scipy
+opencv-python-headless
+pillow
+# optional: captions and cutting by words, people cut-outs, iPhone photos
+# faster-whisper
+# rembg[cpu]
+# pillow-heif

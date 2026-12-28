@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.vlog/
+out/
+.env
+.DS_Store
+# never commit footage, songs or photos
+*.mp4
+*.mov
+*.insv
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.jpg
+*.jpeg
+*.heic

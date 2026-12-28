@@ -1,0 +1,26 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get ffmpeg and fonts
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-dejavu; fi
+          if [ "$RUNNER_OS" = macOS ]; then brew install ffmpeg-full && echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"; fi
+          if [ "$RUNNER_OS" = Windows ]; then choco install ffmpeg-full -y --no-progress; fi
+      - run: python -m pip install -q -r plugins/vlog/skills/vlog/scripts/requirements.txt
+      - run: python plugins/vlog/skills/vlog/scripts/vlog.py doctor
+      - run: python tests/test_vlog.py
